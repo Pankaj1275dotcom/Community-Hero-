@@ -1,0 +1,6 @@
+{
+  "name": "Community Hero AI",
+  "description": "Autonomous Civic Intelligence Platform with multi-agent systems for vision report parsing, verification, prioritization, mapping, prediction, and optimization routing.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* High Contrast Light Theme Styles for Better Accessibility (WCAG AAA compliant contrast ratios) */
+.high-contrast-light {
+  background-color: #f8fafc !important; /* Premium Slate-50 canvas background */
+  color: #0f172a !important; /* Clear Slate-900 main text */
+}
+
+/* Global transitions for a super smooth theme swap experience */
+.high-contrast-light * {
+  transition-property: background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Base header color override with fine-grain border delineation */
+.high-contrast-light header {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important; /* Clear slate-300 divider */
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Headings: ultra high contrast dark slate, strong line-height & semi-bold */
+.high-contrast-light h1,
+.high-contrast-light h2,
+.high-contrast-light h3,
+.high-contrast-light h4,
+.high-contrast-light h5,
+.high-contrast-light h6,
+.high-contrast-light .text-slate-100,
+.high-contrast-light .text-slate-200,
+.high-contrast-light .text-white,
+.high-contrast-light .text-emerald-200,
+.high-contrast-light .text-amber-200,
+.high-contrast-light .text-blue-200 {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+/* Paragraphs & helper copy: crisp slate-800 for high readability without visual fatigue */
+.high-contrast-light p,
+.high-contrast-light span,
+.high-contrast-light label,
+.high-contrast-light td,
+.high-contrast-light th,
+.high-contrast-light .text-slate-300,
+.high-contrast-light .text-slate-400,
+.high-contrast-light .text-slate-500,
+.high-contrast-light .text-slate-600 {
+  color: #1e293b !important;
+}
+
+/* Deep container / card mapping: from dark slate background to elevated clean white widgets */
+.high-contrast-light .bg-slate-950,
+.high-contrast-light .bg-slate-900,
+.high-contrast-light .bg-slate-950\/80,
+.high-contrast-light .bg-slate-950\/60,
+.high-contrast-light .bg-slate-950\/40,
+.high-contrast-light .bg-slate-900\/80,
+.high-contrast-light .bg-slate-900\/60,
+.high-contrast-light .bg-slate-950\/50,
+.high-contrast-light .bg-slate-950\/20,
+.high-contrast-light .bg-emerald-950\/20,
+.high-contrast-light .bg-blue-950\/20,
+.high-contrast-light .bg-slate-800\/50,
+.high-contrast-light .bg-emerald-950\/40 {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Shaded secondary items or backgrounds to establish layout hierarchy */
+.high-contrast-light .bg-slate-900,
+.high-contrast-light .bg-slate-950\/60,
+.high-contrast-light .bg-slate-950\/80,
+.high-contrast-light .bg-slate-950\/40,
+.high-contrast-light .bg-slate-900\/80 {
+  background-color: #f1f5f9 !important; /* Soft Slate-100 backgrounds */
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Elevate main cards and forms with delicate, distinct shadows and micro hover animations */
+.high-contrast-light .rounded-xl,
+.high-contrast-light .rounded-2xl {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Beautiful hover response on interactive lists and action cards */
+.high-contrast-light .rounded-xl:hover,
+.high-contrast-light .rounded-2xl:hover {
+  transform: translateY(-2px);
+  border-color: #94a3b8 !important;
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Ensure borders are prominent and crisp */
+.high-contrast-light .border-slate-800,
+.high-contrast-light .border-slate-850,
+.high-contrast-light .border-slate-900,
+.high-contrast-light .border-slate-700,
+.high-contrast-light .border-slate-750 {
+  border-color: #cbd5e1 !important; /* clean Slate-300 borders */
+}
+
+/* Highly visible form inputs with solid interactive focuses */
+.high-contrast-light input,
+.high-contrast-light textarea,
+.high-contrast-light select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 2px solid #94a3b8 !important; /* 2px solid borders for perfect structural contrast */
+  font-weight: 500 !important;
+}
+
+.high-contrast-light input:hover,
+.high-contrast-light textarea:hover,
+.high-contrast-light select:hover {
+  border-color: #475569 !important;
+}
+
+.high-contrast-light input:focus,
+.high-contrast-light textarea:focus,
+.high-contrast-light select:focus {
+  border-color: #2563eb !important; /* Vibrant high-contrast blue */
+  outline: 2px solid #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15) !important;
+}
+
+/* Status Telemetry & Log Console (styled like a highly readable developer journal) */
+.high-contrast-light .font-mono,
+.high-contrast-light pre,
+.high-contrast-light code {
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+  border-left: 3px solid #0f172a !important;
+}
+
+/* Specific SVG Map overrides for light theme GIS navigation */
+.high-contrast-light svg rect[fill="#020617"],
+.high-contrast-light svg rect[fill="#090d16"],
+.high-contrast-light svg rect[fill="#030712"] {
+  fill: #f1f5f9 !important; /* Light Slate base land mass */
+}
+
+.high-contrast-light svg path[stroke="#1e293b"],
+.high-contrast-light svg line[stroke="#1e293b"],
+.high-contrast-light svg path[stroke="#334155"] {
+  stroke: #94a3b8 !important; /* High contrast dark grey roads */
+  stroke-width: 2px !important;
+}
+
+.high-contrast-light svg path[fill="#090d16"],
+.high-contrast-light svg path[fill="#020617"] {
+  fill: #f1f5f9 !important;
+}
+
+/* SVG grid map node text highlights */
+.high-contrast-light svg text {
+  fill: #0f172a !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 3px #ffffff, 0 -1px 3px #ffffff !important;
+}
+
+/* Accessible button styles with micro-scale interactive feedbacks */
+.high-contrast-light button:not(#accessibility-theme-toggle) {
+  border-color: #94a3b8 !important;
+  font-weight: 600 !important;
+}
+
+.high-contrast-light button:not(#accessibility-theme-toggle):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.high-contrast-light button:not(#accessibility-theme-toggle):active {
+  transform: translateY(1px);
+}
+
+/* Chat bubbled styles for maximum visual balance */
+.high-contrast-light .bg-blue-600 {
+  background-color: #2563eb !important; /* Solid blue */
+  color: #ffffff !important;
+}
+
+.high-contrast-light .bg-blue-600 * {
+  color: #ffffff !important;
+}
+
+.high-contrast-light .bg-slate-800 {
+  background-color: #f1f5f9 !important; /* Readable light background */
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* Status specific badges: high contrast versions */
+.high-contrast-light .bg-emerald-500\/10 {
+  background-color: #d1fae5 !important;
+  border: 1px solid #059669 !important;
+}
+.high-contrast-light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+.high-contrast-light .bg-amber-500\/10 {
+  background-color: #fef3c7 !important;
+  border: 1px solid #d97706 !important;
+}
+.high-contrast-light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+.high-contrast-light .bg-rose-500\/10 {
+  background-color: #ffe4e6 !important;
+  border: 1px solid #e11d48 !important;
+}
+.high-contrast-light .text-rose-400 {
+  color: #be123c !important;
+}
+
+.high-contrast-light .bg-blue-500\/10 {
+  background-color: #dbeafe !important;
+  border: 1px solid #2563eb !important;
+}
+.high-contrast-light .text-blue-400 {
+  color: #1d4ed8 !important;
+}
+
+/* Scrollbars for beautiful light mode appearance */
+.high-contrast-light ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.high-contrast-light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.high-contrast-light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.high-contrast-light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
